@@ -19,6 +19,7 @@ def ask(body: Question):
 EQUIPMENT = {
     "P101": {"name": "Cooling water pump", "status": "running"},
     "C201": {"name": "Air compressor", "status": "stopped"},
+    "M301": {"name": "Conveyor motor", "status": "running"},
 }
 
 @app.get("/equipment/{equipment_id}")

@@ -18,3 +18,8 @@ def test_equipment_found():
 def test_equipment_not_found():
     response = client.get("/equipment/X999")
     assert response.status_code == 404
+
+def test_conveyor_motor():
+    response = client.get("/equipment/M301")
+    assert response.status_code == 200
+    assert response.json()["name"] == "Conveyor motor"

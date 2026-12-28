@@ -15,3 +15,8 @@ def ask(body: Question):
     if not body.question.strip():
         raise HTTPException(status_code=400, detail="Question is empty")
     return {"question": body.question, "answer": "Not connected to AI yet"}
+
+EQUIPMENT = {
+    "P101": {"name": "Cooling water pump", "status": "running"},
+    "C201": {"name": "Air compressor", "status": "stopped"},
+}

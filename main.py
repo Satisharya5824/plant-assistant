@@ -20,3 +20,9 @@ EQUIPMENT = {
     "P101": {"name": "Cooling water pump", "status": "running"},
     "C201": {"name": "Air compressor", "status": "stopped"},
 }
+
+@app.get("/equipment/{equipment_id}")
+def get_equipment(equipment_id: str):
+    if equipment_id not in EQUIPMENT:
+        raise HTTPException(status_code=404, detail="Equipment not found")
+    return EQUIPMENT[equipment_id]
